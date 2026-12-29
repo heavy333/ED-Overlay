@@ -150,4 +150,4 @@ Look for a `Verified` line for each file. If the check fails, leave the EXE clos
 
 </details>
 
-ED Overlay is an independent player project. See the [third-party notices](ThirdPartyNotices.txt) for the bundled components.
+ED Overlay is an independent player project. Its code is available under the [MIT License](LICENSE). Bundled components keep their [own licenses](ThirdPartyNotices.txt).

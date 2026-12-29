@@ -45,7 +45,7 @@ try {
             Copy-Item -LiteralPath $notice.FullName -Destination (Join-Path $licenses "$name-$($notice.Name)")
         }
     }
-    Copy-Item -LiteralPath 'README.md','ThirdPartyNotices.txt' -Destination $bundle
+    Copy-Item -LiteralPath 'README.md','LICENSE','ThirdPartyNotices.txt' -Destination $bundle
     $images=Get-Item -LiteralPath 'docs/menu.png','docs/guide.png'
     $docDir=New-Item -ItemType Directory -Path (Join-Path $bundle 'docs')
     Copy-Item -LiteralPath $images.FullName -Destination $docDir.FullName
@@ -63,7 +63,7 @@ try {
     $archive=[IO.Compression.ZipFile]::Open($codeZip,[IO.Compression.ZipArchiveMode]::Create)
     try {
         # Only known source types, bundled OCR and license files. No tests' local images, journals or settings.
-        $files=Get-Item -LiteralPath @('Build.ps1','Build-Ocr.ps1','Directory.Build.props','EDOverlay.slnx','NuGet.Config','.gitignore','.gitattributes','README.md','ThirdPartyNotices.txt')
+        $files=Get-Item -LiteralPath @('Build.ps1','Build-Ocr.ps1','Directory.Build.props','EDOverlay.slnx','NuGet.Config','.gitignore','.gitattributes','README.md','LICENSE','ThirdPartyNotices.txt')
         $files+=$images
         $files+=Get-ChildItem -LiteralPath 'EDOverlay','EDOverlay.Tests' -File -Recurse |
             Where-Object {$_.FullName -notmatch '[\\/](?:bin|obj)[\\/]' -and $_.Name -match '(?:\.(?:cs|xaml|csproj|manifest|ico)|^packages\.lock\.json)$'}
