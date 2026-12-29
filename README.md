@@ -1,3 +1,6 @@
+# PLEASE READ!
+This project is developed with the help of AI and contains AI-generated code. If you are not comfortable running software containing AI generated code, please skip this project or review the source before using it.
+
 # ED Overlay
 
 ED Overlay helps you navigate Elite's left panel when you're doing AFK missions or stacking wing mining missions.
