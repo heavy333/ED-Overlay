@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a problem with ED Overlay
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ED Overlay version
+      placeholder: "0.1.5"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce it, what you expected and what you saw. For missing outlines, mention your resolution, display mode and any HUD colour changes.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Optional screenshot or stock list
+      description: This report is public. Crop out private messages and remove personal information. Please leave out journal files.
