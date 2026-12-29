@@ -65,6 +65,8 @@ ED Overlay matches massacre missions to the station where you picked them up. If
 
 Windows Graphics Capture may draw a border around the game. Windows may show **Unknown publisher** when you open the app. You can [verify your download](#verify-your-download) before running it.
 
+Still stuck? [Report a bug](https://github.com/heavy333/ED-Overlay/issues/new?template=bug.yml) or [check the changelog](https://github.com/heavy333/ED-Overlay/blob/main/CHANGELOG.md).
+
 ## What stays on your PC
 
 ED Overlay reads Elite's `Journal.*.log` and `Status.json` in the `Frontier Developments\Elite Dangerous` folder under Saved Games. It keeps commanders separate and leaves the files untouched.
