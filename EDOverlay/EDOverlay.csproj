@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>EDOverlay.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RootNamespace>EDOverlay</RootNamespace>
+    <AssemblyName>EDOverlay</AssemblyName>
+    <Product>ED Overlay</Product>
+    <Description>Local carrier and mission row finder for Elite Dangerous</Description>
+    <Version>0.1.5</Version>
+    <StartupObject>EDOverlay.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EDOverlay.Tests" />
+    <Content Include="../vendor/ocr/edoverlay-ocr.dll" Link="edoverlay-ocr.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="../vendor/ocr/eng.traineddata" LogicalName="eng.traineddata" />
+    <Content Include="../vendor/ocr/licenses/*" Link="licenses/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Target Name="VerifyAssets" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('../vendor/ocr/eng.traineddata') or !Exists('../vendor/ocr/edoverlay-ocr.dll')" Text="OCR assets missing. Run ./Build-Ocr.ps1 before building." />
+  </Target>
+</Project>

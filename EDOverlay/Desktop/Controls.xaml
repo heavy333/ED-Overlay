@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Orange" Color="#FF8500" />
+    <Geometry x:Key="TitleIcon">M0,2 H8 M12,0 L17,6 L22,0 M26,2 H34</Geometry>
+    <Geometry x:Key="HelpIcon">M0,4 C0,-1 9,-1 9,3.8 C9,7 4.5,7 4.5,10.5 M4.5,12.5 V14.5</Geometry>
+    <Geometry x:Key="CloseIcon">M0,0 L11,11 M11,0 L0,11</Geometry>
+    <Geometry x:Key="MinimizeIcon">M0,6 H12</Geometry>
+    <Geometry x:Key="CarrierIcon">M12,1 L17,8 H23 V14 H19 V22 H14 V26 H10 V22 H5 V14 H1 V8 H7 Z M7,11 H17 M9,15 H15 M12,6 V22</Geometry>
+    <Geometry x:Key="StationIcon">M12,3 A9,9 0 1 1 11.99,3 M12,9 A3,3 0 1 1 11.99,9 M12,0 V6 M12,18 V24 M0,12 H6 M18,12 H24</Geometry>
+    <Geometry x:Key="ImportIcon">M6,4 H1 V24 H21 V4 H16 M6,1 H16 V7 H6 Z M5,12 H17 M5,16 H17 M5,20 H13</Geometry>
+    <Style x:Key="Caption" TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="area" Background="Black">
+                        <Path Data="{TemplateBinding Tag}" Stroke="#DD903B" StrokeThickness="1.25" x:Name="icon"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="{StaticResource HelpIcon}">
+                            <Setter TargetName="icon" Property="StrokeThickness" Value="1.9" />
+                            <Setter TargetName="icon" Property="Stroke" Value="{StaticResource Orange}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="area" Property="Background" Value="#38210F" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="area" Property="Background" Value="#492B14" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Action" TargetType="ButtonBase">
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="5,0"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="#13120F"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="#F2EEE7"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border BorderThickness="1" BorderBrush="Black" x:Name="outer" Background="Black">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="4"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Background="#0D0C0A">
+                                <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="{TemplateBinding Tag}"
+                                      Stroke="{StaticResource Orange}" StrokeThickness="1.55" StrokeLineJoin="Miter" />
+                            </Border>
+                            <Border Grid.Column="2" x:Name="label" Background="{TemplateBinding Background}">
+                                <ContentPresenter Margin="10,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                            </Border>
+                            <Border Grid.Column="3" x:Name="state" Width="56" Margin="4,0,0,0" Background="#15120D">
+                                <TextBlock x:Name="stateText" Text="OFF" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource Orange}"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ToggleButton.IsChecked" Value="True">
+                            <Setter TargetName="state" Property="Background" Value="{StaticResource Orange}"/>
+                            <Setter TargetName="stateText" Property="Text" Value="ON"/>
+                            <Setter TargetName="stateText" Property="Foreground" Value="Black"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="{StaticResource ImportIcon}">
+                            <Setter TargetName="state" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="label" Property="Background" Value="#30200F"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Orange}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="label" Property="Background" Value="#503219"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="label" Property="Background" Value="#24180E"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+ED Overlay 0.1.5   /   Windows x64
+
+This is an independent player utility. Elite Dangerous is a trademark of
+Frontier Developments plc. No game assets, player data or stock reports
+are included in the application. This project is unaffiliated with
+Frontier Developments or any player group.
+
+The binary distribution includes the licenses below in licenses/. In the
+source archive, OCR notices are in vendor/ocr/licenses/. Build.ps1 copies
+runtime license files from the exact .NET runtime packs used at publish time.
+
+Tesseract OCR 5.5.6 and tessdata_fast English 4.1.0
+  Apache License 2.0. See Tesseract-and-tessdata.txt.
+  https://github.com/tesseract-ocr/tesseract/tree/5.5.6
+  https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+  Built from upstream sources without external archive, HTTP, TIFF or viewer
+  support. Only the local C API is used.
+
+Leptonica 1.87.0
+  Copyright (C) 2001-2020 Leptonica. See leptonica-license.txt.
+  https://github.com/DanBloomberg/leptonica/releases/tag/1.87.0
+  Linked statically. ED Overlay supplies decoded grayscale pixels.
+
+Compiler and C/C++ runtime components
+  LLVM with LLVM exceptions. See LLVM-runtime.txt.
+  MinGW-w64 runtime and winpthreads. See COPYING and COPYING.*.
+  https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215
+
+.NET runtime and Windows Desktop
+  Copyright (c) .NET Foundation and Contributors.
+  See microsoft.netcore.app.runtime.win-x64-LICENSE.TXT,
+  microsoft.netcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT and
+  microsoft.windowsdesktop.app.runtime.win-x64-LICENSE.
+  https://github.com/dotnet/runtime
+  https://github.com/dotnet/wpf
+
+Windows SDK for .NET and Windows Runtime projections
+  Microsoft.Windows.SDK.NET.Ref 10.0.19041.57
+  https://aka.ms/WinSDKLicenseURL
+  https://github.com/microsoft/CsWinRT

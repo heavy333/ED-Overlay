@@ -1,0 +1,37 @@
+<Window x:Class="EDOverlay.MenuWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ED Overlay" Width="430" Height="187" ResizeMode="CanMinimize"
+        WindowStyle="None" Background="#000000" Foreground="#F2EEE7"
+        FontFamily="Bahnschrift, Segoe UI" TextOptions.TextFormattingMode="Display"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" CornerRadius="0" GlassFrameThickness="0" ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <ResourceDictionary Source="Controls.xaml"/>
+    </Window.Resources>
+    <Border BorderBrush="{StaticResource Orange}" BorderThickness="0,1">
+        <StackPanel>
+            <Grid Height="38">
+                <StackPanel Orientation="Horizontal" Margin="12,0" VerticalAlignment="Center">
+                    <Path Stroke="{StaticResource Orange}" StrokeThickness="1.6" VerticalAlignment="Center" Data="{StaticResource TitleIcon}"/>
+                    <TextBlock Text="ED OVERLAY" FontSize="16" FontWeight="Medium" Margin="10,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="Help" Style="{StaticResource Caption}" Width="28" Tag="{StaticResource HelpIcon}"
+                            Cursor="Hand" AutomationProperties.Name="How to use ED Overlay" AutomationProperties.AcceleratorKey="F1"
+                            ToolTip="How to use ED Overlay (F1)" Click="HelpClick" />
+                    <Button Style="{StaticResource Caption}" Tag="{StaticResource MinimizeIcon}" AutomationProperties.Name="Minimize" Click="MinimizeClick" IsTabStop="False"/>
+                    <Button Style="{StaticResource Caption}" Tag="{StaticResource CloseIcon}" AutomationProperties.Name="Close" Click="CloseClick" IsTabStop="False"/>
+                </StackPanel>
+            </Grid>
+            <ToggleButton x:Name="Carrier" TabIndex="0" Style="{StaticResource Action}" Content="CARRIER FINDER" Tag="{StaticResource CarrierIcon}"
+                          AutomationProperties.Name="Carrier Finder"/>
+            <ToggleButton x:Name="Missions" TabIndex="1" Style="{StaticResource Action}" Content="STATION MISSIONS" Tag="{StaticResource StationIcon}"
+                          AutomationProperties.Name="Station Missions"/>
+            <Button x:Name="Import" TabIndex="2" Style="{StaticResource Action}" Content="IMPORT CARRIER STOCK" Tag="{StaticResource ImportIcon}"
+                    Foreground="{StaticResource Orange}" AutomationProperties.LiveSetting="Polite" Click="ImportClick"/>
+        </StackPanel>
+    </Border>
+</Window>

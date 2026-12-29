@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.dll binary
+*.traineddata binary
+*.ico binary
+*.png binary
+/vendor/ocr/licenses/* -text

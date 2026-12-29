@@ -1,0 +1,37 @@
+**/bin/
+**/obj/
+.local/
+output/
+*.user
+*.log
+private-frames/
+stock-tonnes.txt
+.vs/
+.idea/
+
+# Personal game data, local tests and release output
+preferences.json
+Status.json
+Journal.*.log
+*.mp4
+*.mkv
+*.webm
+*.jpg
+*.jpeg
+*.png
+!docs/menu.png
+!docs/guide.png
+work/
+outputs/
+TestResults/
+*.zip
+*.pdb
+*.exe
+
+# Local configuration and signing material
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem

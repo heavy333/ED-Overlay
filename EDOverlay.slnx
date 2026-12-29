@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EDOverlay/EDOverlay.csproj" />
+  <Project Path="EDOverlay.Tests/EDOverlay.Tests.csproj" />
+</Solution>
